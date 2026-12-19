@@ -1,5 +1,7 @@
 # Pixel editor
 
+**[Live demo](https://surya0901.github.io/pixel-editor/)**
+
 A small pixel art editor that runs in the browser. Pencil, eraser, line, flood fill, colour picker, undo and redo, and PNG export with hard edges at 1×, 8× or 16×.
 
 ![The editor with a potted plant drawn on a 16 by 16 canvas](docs/editor.png)
