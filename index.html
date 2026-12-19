@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pixel editor</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Crect width='1' height='1' fill='%23222'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23222'/%3E%3Crect x='1' width='1' height='1' fill='%23e8590c'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <nav class="tools" aria-label="Tools">
+        <button type="button" data-tool="pencil" title="Pencil (B)">Pencil <kbd>B</kbd></button>
+        <button type="button" data-tool="eraser" title="Eraser (E)">Eraser <kbd>E</kbd></button>
+        <button type="button" data-tool="line" title="Line (L)">Line <kbd>L</kbd></button>
+        <button type="button" data-tool="fill" title="Fill (G)">Fill <kbd>G</kbd></button>
+        <button type="button" data-tool="picker" title="Pick colour (I)">Pick <kbd>I</kbd></button>
+        <hr />
+        <button type="button" id="undo" title="Undo (Ctrl+Z)">Undo</button>
+        <button type="button" id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+      </nav>
+
+      <main class="work">
+        <canvas id="board" aria-label="Drawing canvas"></canvas>
+      </main>
+
+      <aside class="side">
+        <section>
+          <h2>Colour</h2>
+          <div id="palette" class="palette"></div>
+          <label class="custom">
+            <input id="custom" type="color" value="#e8590c" />
+            <span id="hex">#e8590c</span>
+          </label>
+        </section>
+
+        <section>
+          <h2>Canvas</h2>
+          <div id="sizes" class="segmented" role="radiogroup" aria-label="Canvas size"></div>
+          <label class="check"><input id="gridlines" type="checkbox" checked /> Grid lines</label>
+          <button type="button" id="clear" class="plain">Clear canvas</button>
+        </section>
+
+        <section>
+          <h2>Preview</h2>
+          <canvas id="preview" class="preview"></canvas>
+        </section>
+
+        <section>
+          <h2>Export PNG</h2>
+          <div class="export">
+            <button type="button" data-scale="1">1×</button>
+            <button type="button" data-scale="8">8×</button>
+            <button type="button" data-scale="16">16×</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

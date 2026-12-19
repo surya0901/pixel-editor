@@ -1,0 +1,11 @@
+{
+  "name": "pixel-editor",
+  "version": "1.0.0",
+  "description": "Pixel art editor in the browser: pencil, fill, line, undo, PNG export",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

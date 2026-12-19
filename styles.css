@@ -1,0 +1,275 @@
+:root {
+  --desk: #d9d6cf;
+  --panel: #f1efe9;
+  --ink: #222120;
+  --dim: #77736b;
+  --line: #c6c2b9;
+  --hot: #e8590c;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 13px/1.4 var(--mono);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--hot);
+  outline-offset: 1px;
+}
+
+.shell {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 6.5rem 1fr 13.5rem;
+}
+
+/* Tool rail */
+
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.75rem 0.5rem;
+  background: var(--ink);
+}
+
+.tools button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.6rem;
+  color: #cfcbc2;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  text-align: left;
+}
+
+.tools button:hover {
+  color: #fff;
+  background: #343230;
+}
+
+.tools button[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--hot);
+}
+
+.tools button:disabled {
+  color: #5d5a55;
+  background: none;
+  cursor: default;
+}
+
+.tools kbd {
+  font: inherit;
+  opacity: 0.55;
+}
+
+.tools hr {
+  width: 100%;
+  margin: 0.5rem 0;
+  border: 0;
+  border-top: 1px solid #3d3a37;
+}
+
+/* Canvas area */
+
+.work {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 1.5rem;
+}
+
+#board {
+  width: min(100%, calc(100vh - 3rem));
+  aspect-ratio: 1;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--ink),
+    6px 6px 0 rgb(0 0 0 / 0.12);
+  image-rendering: pixelated;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* Side panel */
+
+.side {
+  padding: 0.25rem 1rem 1rem;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  overflow-y: auto;
+}
+
+.side section {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.side section:last-child {
+  border-bottom: 0;
+}
+
+h2 {
+  margin: 0 0 0.6rem;
+  color: var(--dim);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+}
+
+.palette button {
+  aspect-ratio: 1;
+  padding: 0;
+  background: var(--c);
+  border: 1px solid rgb(0 0 0 / 0.25);
+}
+
+.palette button[aria-pressed='true'] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+.custom {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.custom input {
+  width: 2rem;
+  height: 1.5rem;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--line);
+}
+
+.segmented,
+.export {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border: 1px solid var(--ink);
+}
+
+.segmented button,
+.export button {
+  padding: 0.35rem 0;
+  background: none;
+  border: 0;
+  border-right: 1px solid var(--ink);
+}
+
+.segmented button:last-child,
+.export button:last-child {
+  border-right: 0;
+}
+
+.segmented button[aria-checked='true'] {
+  color: var(--panel);
+  background: var(--ink);
+}
+
+.export button:hover {
+  background: var(--hot);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+  cursor: pointer;
+}
+
+.check input {
+  accent-color: var(--ink);
+}
+
+.plain {
+  margin-top: 0.6rem;
+  padding: 0;
+  color: var(--dim);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.plain:hover {
+  color: var(--hot);
+}
+
+.preview {
+  display: block;
+  width: 64px;
+  height: 64px;
+  background: #fff;
+  border: 1px solid var(--line);
+  image-rendering: pixelated;
+}
+
+@media (max-width: 720px) {
+  html,
+  body {
+    height: auto;
+  }
+
+  .shell {
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .tools {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 0.4rem;
+  }
+
+  .tools kbd,
+  .tools hr {
+    display: none;
+  }
+
+  .work {
+    padding: 1rem;
+  }
+
+  #board {
+    width: 100%;
+  }
+
+  .side {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
